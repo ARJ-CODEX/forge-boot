@@ -1,0 +1,97 @@
+{
+  "name": "forge-boot",
+  "version": "1.0.0",
+  "description": "FORGE Boot: bootable USB creator for Linux with ISO 9660 / El Torito inspection, SHA-256 checksum verification, multi-image catalog, write-plan preview, typed confirmation, and read-back verification.",
+  "main": "main.js",
+  "scripts": {
+    "dist:linux": "umask 022 && electron-builder --linux AppImage deb --x64",
+    "start": "electron .",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "author": "A.R.J",
+  "license": "SEE LICENSE IN LICENSE",
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.0.0"
+  },
+  "private": true,
+  "homepage": "https://github.com/ARJ-CODEX",
+  "desktopName": "FORGE Boot",
+  "build": {
+    "appId": "com.arj.forgeboot",
+    "asar": true,
+    "deb": {
+      "depends": [
+        "libgtk-3-0",
+        "libnotify4",
+        "libnss3",
+        "libxss1",
+        "libxtst6",
+        "xdg-utils",
+        "libatspi2.0-0",
+        "libdrm2",
+        "libgbm1",
+        "libasound2 | libasound2t64",
+        "util-linux",
+        "coreutils",
+        "policykit-1 | polkitd",
+        "udisks2"
+      ]
+    },
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "back-law.js",
+      "preload.js",
+      "core.js",
+      "iso.js",
+      "writer.js",
+      "index.html",
+      "style.css",
+      "app.js",
+      "guide.js",
+      "icon-192.png",
+      "icon-512.png",
+      "arj-home.webp",
+      "arj-donate.webp",
+      "LICENSE",
+      "GUIDE.md"
+    ],
+    "linux": {
+      "artifactName": "FORGE-Boot-${version}-linux-${arch}.${ext}",
+      "category": "System",
+      "description": "FORGE Boot: bootable USB creator with ISO 9660 and El Torito image inspection, SHA-256 checksum verification, multi-image catalog, read-only device listing, expiring write-plan preview, typed confirmation, system-disk refusal, and read-back verification. https://github.com/ARJ-CODEX",
+      "desktop": {
+        "entry": {
+          "Categories": "System;Utility;",
+          "Comment": "Create bootable USB drives with inspection, checksum verification, and guarded writing",
+          "Keywords": "usb;boot;iso;image;flash;el-torito;checksum;",
+          "Name": "FORGE Boot",
+          "StartupWMClass": "FORGE Boot"
+        }
+      },
+      "icon": "icon-512.png",
+      "maintainer": "A.R.J <ARJ-CODEX@users.noreply.github.com>",
+      "syncDesktopName": true,
+      "synopsis": "Bootable USB creator with image inspection, checksum verification, and guarded writing.",
+      "target": [
+        {
+          "arch": [
+            "x64"
+          ],
+          "target": "AppImage"
+        },
+        {
+          "arch": [
+            "x64"
+          ],
+          "target": "deb"
+        }
+      ]
+    },
+    "productName": "FORGE Boot",
+    "afterPack": "scripts/after-pack.js"
+  }
+}
